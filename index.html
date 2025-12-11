@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic table</title>
+    <style>
+        body{
+            font-family: sans-serif;
+            padding: 30px;
+        }
+        table{
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        th,td{
+            border: 1px solid #ccc;
+            padding: 10px;
+            text-align: left;
+        }
+        input{
+            margin: 7px;
+            padding: 7px;
+        }
+        button{
+            margin: 7px;
+            padding: 7px 13px;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <button onclick="addRow()">Add</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+    </table>
+    <script>
+        function addRow(){
+        const name = document.getElementById("name").value.trim();
+        const email = document.getElementById("email").value.trim();
+        if(name === "" || email === ""){
+            alert("Plese enter both name and email!");
+            return;
+        }
+        const table = document.getElementById("tableBody");
+        const row = document.createElement("tr");
+
+        row.innerHTML = `<td>${name}</td>
+        <td>${email}</td>
+        <td><button onclick = "this.parentElement.parentElement.remove()">Delete</button></td>`;
+
+        table.appendChild(row);
+
+        // clear inputs
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+    }
+    </script>
+</body>
+</html>
